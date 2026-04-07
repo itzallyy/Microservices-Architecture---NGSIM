@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stop-go-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stop-go
+  template:
+    metadata:
+      labels:
+        app: stop-go
+    spec:
+      containers:
+      - name: stop-go
+        image: northamerica-northeast2-docker.pkg.dev/first-project-485416/scenario-repo/scenario-service
+        command: ["python", "stop_go_service.py"]
+        env:
+        - name: PYTHONUNBUFFERED
+          value: "1"
